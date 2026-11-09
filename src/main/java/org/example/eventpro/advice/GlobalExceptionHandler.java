@@ -2,6 +2,7 @@ package org.example.eventpro.advice;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.example.eventpro.exception.IdempotencyConflictException;
 import org.example.eventpro.exception.eventException.InvalidEventStateException;
 import org.example.eventpro.exception.reservationException.InsufficientStockException;
 import org.example.eventpro.exception.reservationException.InvalidReservationStateException;
@@ -41,6 +42,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InsufficientStockException.class)
     public ResponseEntity<ErrorResponse> handleInsufficientStock(InsufficientStockException ex, HttpServletRequest r) {
+        return build(HttpStatus.CONFLICT, ex.getMessage(), r, null);
+    }
+
+    @ExceptionHandler(IdempotencyConflictException.class)
+    public ResponseEntity<ErrorResponse> handleIdempotencyConflict(IdempotencyConflictException ex, HttpServletRequest r) {
         return build(HttpStatus.CONFLICT, ex.getMessage(), r, null);
     }
 
