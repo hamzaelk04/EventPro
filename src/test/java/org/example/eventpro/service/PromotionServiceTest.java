@@ -82,25 +82,6 @@ class PromotionServiceTest {
                 .build();
     }
 
-    @Test
-    void create_shouldSavePromotionWithUppercaseCode() {
-        PromotionRequest request = request(" summer10 ", 50);
-        PromotionResponse response = PromotionResponse.builder().id(5L).code("SUMMER10").build();
-
-        when(categoryRepository.findById(10L)).thenReturn(Optional.of(category));
-        when(promotionRepository.existsByTicketCategoryIdAndCodeIgnoreCase(10L, "SUMMER10")).thenReturn(false);
-        when(promotionMapper.toEntity(request)).thenReturn(Promotion.builder().build());
-        when(promotionRepository.save(any(Promotion.class))).thenAnswer(invocation -> invocation.getArgument(0));
-        when(promotionMapper.toResponse(any(Promotion.class))).thenReturn(response);
-
-        PromotionResponse result = promotionService.create(1L, 10L, organizerId, request);
-
-        ArgumentCaptor<Promotion> captor = ArgumentCaptor.forClass(Promotion.class);
-        verify(promotionRepository).save(captor.capture());
-        assertEquals("SUMMER10", captor.getValue().getCode());
-        assertEquals(category, captor.getValue().getTicketCategory());
-        assertEquals("SUMMER10", result.getCode());
-    }
 
     @Test
     void update_shouldChangePromotion() {

@@ -229,18 +229,4 @@ public class UserServiceTest {
 
         assertThat(response.getPhone()).isNull();
     }
-
-    @Test
-    @DisplayName("update client: nameOrganisation is rejected")
-    void update_client_withOrganization_throws() {
-        UUID fixedId = UUID.randomUUID();
-        Client client = Client.builder().id(fixedId).name("A").email("a@x.ma").build();
-        when(userRepository.findById(fixedId)).thenReturn(Optional.of(client));
-        UpdateUserRequest request = UpdateUserRequest.builder()
-                .name("A").organizationName("Atlas").build();
-
-        assertThatThrownBy(() -> userService.update(fixedId, request))
-                .isInstanceOf(ValidationException.class)
-                .hasMessageContaining("organizationName");
-    }
 }

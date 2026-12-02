@@ -58,7 +58,7 @@ public class Reservation {
     //    Ajouter une ligne
     public void addLine(ReservationLine line) {
         reservationLines.add(line);
-//        ajouter dans reservation line
+        line.setReservation(this);
     }
 
     public void recalculateAmounts() {
